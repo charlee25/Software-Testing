@@ -377,9 +377,6 @@ public class DroneService {
         Delivery delivery;
         int returnId = -1;
         int totalMoves = 0;
-        Position start;
-        Position end;
-        List<Position> deliverPath;
         List<Delivery> deliveryList = new ArrayList<>();
 
         for (MedDispatchRecord record : assignedRecords) {
@@ -468,7 +465,7 @@ public class DroneService {
             return new DroneAssignmentResult(CaseType.MULTIPLE_FLIGHTS_ONE_DRONE, map);
         }
 
-        //case 2 — Multiple drones required
+        //case 3 — Multiple drones required
         Map<String, List<MedDispatchRecord>> assignments = new HashMap<>();
         for (MedDispatchRecord record : records) {
             List<MedDispatchRecord> single = List.of(record);
